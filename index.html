@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Rotating Cubes</title>
+    <style>
+        :root{
+            --size: 120px;
+            --gap: 40px;
+            --bg1: #0f1724;
+            --bg2: #071126;
+            --accent: #6ee7b7;
+            --accent-2: #60a5fa;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef6}
+        body{
+            display:flex;align-items:center;justify-content:center;
+            background:linear-gradient(135deg,var(--bg1),var(--bg2));
+            -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+        }
+        .scene{
+            perspective:1100px;
+            width: min(920px, 95%);
+            margin:40px auto;
+            padding:30px;
+            display:flex;gap:var(--gap);align-items:center;justify-content:center;flex-wrap:wrap;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:14px;box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+        .cube-wrap{width:var(--size);height:var(--size);position:relative;transform-style:preserve-3d;
+            transition:transform 400ms cubic-bezier(.2,.9,.3,1);}
+        .cube{
+            width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:translateZ(calc(var(--size)/-2));
+            animation:spin 6s cubic-bezier(.2,.7,.3,1) infinite;
+            will-change:transform;
+        }
+        .cube-wrap:hover .cube{animation-play-state:paused;}
+        /* stagger animations */
+        .cube-wrap:nth-child(1) .cube{animation-duration:5.6s}
+        .cube-wrap:nth-child(2) .cube{animation-duration:6.4s;animation-direction:reverse}
+        .cube-wrap:nth-child(3) .cube{animation-duration:7s}
+
+        .face{
+            position:absolute;inset:0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#071127;text-shadow:0 1px 0 rgba(255,255,255,0.2);
+            box-shadow: 0 6px 18px rgba(2,6,23,0.5), inset 0 -6px 18px rgba(255,255,255,0.03);
+        }
+        .face.front {background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));transform:translateZ(calc(var(--size)/2));}
+        .face.back {background: linear-gradient(180deg, rgba(96,165,250,0.9), rgba(96,165,250,0.75));transform:rotateY(180deg) translateZ(calc(var(--size)/2));}
+        .face.right{background: linear-gradient(180deg, rgba(110,231,183,0.95), rgba(110,231,183,0.8));transform:rotateY(90deg) translateZ(calc(var(--size)/2));}
+        .face.left{background: linear-gradient(180deg, rgba(59,130,246,0.95), rgba(96,165,250,0.75));transform:rotateY(-90deg) translateZ(calc(var(--size)/2));}
+        .face.top{background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));transform:rotateX(90deg) translateZ(calc(var(--size)/2));}
+        .face.bottom{background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));transform:rotateX(-90deg) translateZ(calc(var(--size)/2));}
+
+        @keyframes spin{
+            0%{transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(calc(var(--size)/-2));}
+            25%{transform: rotateX(40deg) rotateY(90deg) rotateZ(0deg) translateZ(calc(var(--size)/-2));}
+            50%{transform: rotateX(180deg) rotateY(180deg) rotateZ(30deg) translateZ(calc(var(--size)/-2));}
+            75%{transform: rotateX(260deg) rotateY(270deg) rotateZ(10deg) translateZ(calc(var(--size)/-2));}
+            100%{transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg) translateZ(calc(var(--size)/-2));}
+        }
+        /* captions */
+        .caption{width:100%;text-align:center;margin-top:12px;font-size:13px;opacity:0.85}
+        .title-row{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+        .title{font-weight:600;font-size:16px;color:#dff6eb}
+        .controls{font-size:12px;color:rgba(255,255,255,0.6)}
+
+n        /* responsive */
+        @media (max-width:640px){:root{--size:90px;--gap:20px}}
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene">
+        <div style="width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+            <div class="title-row">
+                <div class="title">3D Rotating Cubes</div>
+                <div class="controls">Hover to pause • Drag to rotate</div>
+            </div>
+        </div>
+
+        <div class="cube-wrap" data-idx="0">
+            <div class="cube" aria-hidden="true">
+                <div class="face front">A</div>
+                <div class="face back">A</div>
+                <div class="face right">A</div>
+                <div class="face left">A</div>
+                <div class="face top">A</div>
+                <div class="face bottom">A</div>
+            </div>
+            <div class="caption">Cube — Smooth rotation</div>
+        </div>
+
+n        <div class="cube-wrap" data-idx="1">
+            <div class="cube" aria-hidden="true">
+                <div class="face front">B</div>
+                <div class="face back">B</div>
+                <div class="face right">B</div>
+                <div class="face left">B</div>
+                <div class="face top">B</div>
+                <div class="face bottom">B</div>
+            </div>
+            <div class="caption">Cube — Reverse & alternate timing</div>
+        </div>
+
+n        <div class="cube-wrap" data-idx="2">
+            <div class="cube" aria-hidden="true">
+                <div class="face front">C</div>
+                <div class="face back">C</div>
+                <div class="face right">C</div>
+                <div class="face left">C</div>
+                <div class="face top">C</div>
+                <div class="face bottom">C</div>
+            </div>
+            <div class="caption">Cube — Slower unique motion</div>
+        </div>
+    </div>
+
+    <script>
+        // Pointer drag to rotate scene (small, professional interaction)
+        (function(){
+n            const scene = document.getElementById('scene');
+            let isDown=false, startX=0, startY=0, rotX=20, rotY= -20;
+            scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            scene.addEventListener('pointerdown', e=>{isDown=true;startX=e.clientX;startY=e.clientY;scene.style.transition='transform 0s';scene.setPointerCapture(e.pointerId)});
+            scene.addEventListener('pointerup', e=>{isDown=false;scene.style.transition='transform 300ms cubic-bezier(.2,.9,.3,1)';scene.releasePointerCapture(e.pointerId)});
+            scene.addEventListener('pointercancel', ()=>{isDown=false});
+            scene.addEventListener('pointermove', e=>{if(!isDown) return; const dx=(e.clientX-startX)/8, dy=(e.clientY-startY)/8; scene.style.transform=`rotateX(${rotX-dy}deg) rotateY(${rotY+dx}deg)`});
+            // on pointer up, commit rotation
+            document.addEventListener('pointerup', ()=>{if(!isDown){rot = scene.style.transform; const m=rot.match(/rotateX\((-?\d+(?:\.\d+)?)deg\)/); if(m) rotX=parseFloat(m[1]); const n=rot.match(/rotateY\((-?\d+(?:\.\d+)?)deg\)/); if(n) rotY=parseFloat(n[1]);}});
+        })();
+    </script>
+</body>
+</html>
